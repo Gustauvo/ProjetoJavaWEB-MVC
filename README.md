@@ -1,57 +1,98 @@
 # ProjetoWEB
+## Descrição
+Aplicação web em Java baseada no padrão MVC (Model-View-Controller), desenvolvida com Servlets e JSP para fins de estudo.
 
-Exemplos de um projeto web MVC em Java usados nas aulas do curso "Projeto Web MVC com Java + Orçamentação APF".
+O projeto demonstra o fluxo completo entre Controller, Model e View, incluindo operações básicas de CRUD e integração com banco de dados.
 
-Visão geral
------------
-- Projeto com exemplos de controladores, páginas JSP e integração com um simples modelo de dados.
-- Ideal para estudar fluxo MVC (Controller -> Model -> View) usando servlets/JSP.
+---
 
-Estrutura do projeto
---------------------
-- `src/` - código-fonte Java (pacotes `controlador`, `com.abctreinamentos`, etc.).
-- `WebContent/` - JSPs, páginas de login, pastas `clientes/`, `cursos/`, `erro/` e `WEB-INF/`.
-- `pom.xml` - arquivo Maven (quando presente) com dependências.
-- `target/` - saída do build (não versionar).
+## Funcionalidades
+- CRUD de clientes (cadastro, consulta, edição e exclusão)
+- Autenticação básica (login/logout)
+- Navegação via controlador central
+- Integração com banco de dados usando Hibernate/JPA
 
-Requisitos
-----------
-- Java JDK 11+ (ou versão compatível usada nas aulas).
-- Maven (opcional) ou Eclipse com suporte a projetos dinâmicos web.
-- Tomcat 9+ recomendado para compatibilidade com as APIs usadas.
+---
 
-Como rodar localmente
----------------------
-Opção A — via Eclipse:
-1. `File > Import > Existing Maven Projects` (se houver `pom.xml`) ou `Existing Projects into Workspace`.
-2. Configure o server runtime (Tomcat) nas propriedades do projeto.
-3. Rode o projeto pelo Eclipse: `Run As > Run on Server`.
+## Tecnologias
+- Java (Servlet API)
+- JSP
+- Apache Tomcat
+- Maven
+- Hibernate / JPA
+- Oracle Database
 
-Opção B — com Maven (linha de comando):
+---
 
-```
-mvn clean package
-```
+## Estrutura do projeto
+- `src/` — código-fonte (controllers e regras de negócio)
+- `WebContent/` — páginas JSP e recursos estáticos
+- `WEB-INF/` — configurações da aplicação web
+- `META-INF/` — configurações de persistência
+- `pom.xml` — gerenciamento de dependências com Maven
 
-Copie o WAR em `target/` para a pasta `webapps/` do Tomcat e inicie o servidor.
+---
 
-Notas sobre desenvolvimento e versionamento
------------------------------------------
-- Não subir `target/`, `build/`, arquivos de configuração específicos do IDE (`.project`, `.classpath`, `.settings/`).
-- Inclua um `README.md` (este arquivo) e um `LICENSE` se for tornar público.
-- Use branches para features/experimentações: `main` como branch principal, `feature/<nome>` para trabalho em progresso.
+## Pré-requisitos
+- JDK 11 ou superior
+- Apache Tomcat 9 ou superior
+- Maven (opcional)
+- Banco de dados Oracle
+- Driver JDBC do Oracle (ex: ojdbc8)
 
-Sugestão de `.gitignore`
-------------------------
-Veja o `.gitignore` sugerido no README do outro projeto; o mesmo conjunto de regras se aplica aqui.
+---
 
-CI / Build
-----------
-Se desejar configurar integração contínua com GitHub Actions, um workflow básico que roda `mvn -B package` já ajuda a garantir que o projeto compile a cada push.
+## Configuração do Banco
+Atualize as credenciais nos arquivos:
 
-Contato / Créditos
-------------------
-Material baseado nas aulas do curso. Ajuste e reutilize conforme necessário para estudos e portfólio.
+META-INF/hibernate.cfg.xml
+META-INF/persistence.xml
 
------
-Se quiser, posso também criar o `.gitignore` e um arquivo de workflow (`.github/workflows/maven.yml`) para este projeto.
+Exemplo de URL:
+jdbc:oracle:thin:@//HOST:PORT/SERVICE_NAME
+
+---
+
+## Como executar
+
+### Via Eclipse
+1. Importe o projeto:
+   - File > Import > Existing Maven Projects (se houver pom.xml)
+   - ou Existing Projects into Workspace
+2. Configure o Tomcat
+3. Execute: Run As > Run on Server
+
+### Via terminal
+- mvn clean package
+- Copie o arquivo `.war` gerado em `target/` para a pasta `webapps/` do Tomcat
+- Inicie o servidor
+
+---
+
+## Acesso
+http://localhost:8080/ProjetoWEB
+
+Exemplos:
+- `/login.jsp`
+- `/clientes/`
+
+---
+
+## Melhorias realizadas
+- Atualização e correção de código legado
+- Ajustes para compatibilidade com versões mais recentes
+- Migração para Maven para gerenciamento de dependências
+- Remoção da necessidade de configuração manual de bibliotecas no Tomcat
+
+---
+
+## Melhorias futuras
+- Implementar testes automatizados
+- Criar API REST
+- Adicionar Docker para facilitar execução
+- Melhorar interface (UI/UX)
+
+---
+
+## Observações
+Projeto com fins educacionais baseado em curso, adaptado para utilização de ferramentas e práticas mais atuais.

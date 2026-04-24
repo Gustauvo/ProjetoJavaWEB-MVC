@@ -1,0 +1,19 @@
+# Maven
+target/
+
+# Build
+build/
+bin/
+
+# Java
+*.class
+
+# Logs
+*.log
+
+# Eclipse
+.metadata/
+Servers/
+
+# Opcional (Eclipse local configs)
+.settings/
